@@ -1,0 +1,300 @@
+.workflow-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f9fa;
+}
+
+.workflow-name-input {
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 300px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editor-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 60px);
+}
+
+.node-sidebar {
+  width: 250px;
+  background-color: #f1f2f6;
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+}
+
+.node-category {
+  margin-bottom: 1rem;
+}
+
+.node-category h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.node-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.node-item {
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.node-item:hover {
+  background-color: #e9ecef;
+}
+
+.canvas-container {
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.node-config-panel {
+  width: 300px;
+  background-color: white;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.node-config-panel.minimized {
+  width: 200px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.node-config-panel.maximized {
+  width: 500px;
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border: 1px solid #3498db;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.node-config-panel.minimized .panel-header {
+  padding: 0.5rem 1rem;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-config-panel.minimized .panel-header h3 {
+  font-size: 0.9rem;
+}
+
+.panel-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #7f8c8d;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+}
+
+.panel-btn:hover {
+  color: #2c3e50;
+  background-color: #f1f2f6;
+  border-radius: 3px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #7f8c8d;
+}
+
+.close-btn:hover {
+  color: #e74c3c;
+}
+
+.panel-content {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.node-config-panel.minimized .panel-content {
+  display: none;
+}
+
+.node-config-panel.maximized .panel-content {
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.execution-logs {
+  height: 200px;
+  border-top: 1px solid #ddd;
+  background-color: #f8f9fa;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.logs-container {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  background-color: white;
+  border-radius: 4px;
+  border-left: 4px solid #3498db;
+}
+
+.log-entry.log-success {
+  border-left-color: #27ae60;
+}
+
+.log-entry.log-failed {
+  border-left-color: #e74c3c;
+}
+
+.log-timestamp {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+.log-node {
+  font-weight: bold;
+}
+
+.log-status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.log-status-success {
+  background-color: #27ae60;
+  color: white;
+}
+
+.log-status-failed {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.no-logs {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  margin-top: 2rem;
+}
+
+/* React Flow MiniMap customization */
+.react-flow__minimap {
+  background-color: #f8f9fa !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+}
+
+.react-flow__minimap-node {
+  stroke: #2c3e50 !important;
+  stroke-width: 1 !important;
+  fill: #3498db !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(248, 249, 250, 0.7) !important;
+}
+
+/* Draggable node items */
+.node-item {
+  cursor: grab;
+  user-select: none;
+}
+
+.node-item:active {
+  cursor: grabbing;
+}
+
+.node-item:hover {
+  background-color: #e9ecef;
+  transform: translate(2px, 2px);
+  transition: all 0.2s ease;
+}
